@@ -1,0 +1,760 @@
+:root {
+    --primary-color: #00D9A3;
+    --secondary-color: #1a1a2e;
+    --accent-color: #6C5CE7;
+    --text-light: #ffffff;
+    --text-dark: #0f0f0f;
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(135deg, #00D9A3 0%, #0088ff 100%);
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+    background-attachment: fixed;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+/* ============================== HEADER ============================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 2rem;
+    transition: var(--transition-smooth);
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--gradient-2);
+    opacity: 0.5;
+}
+
+/* ============================== NAVBAR ============================== */
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+button {
+    position: relative;
+    padding: 0.75rem 2rem;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-2);
+    transition: left 0.4s ease;
+    z-index: -1;
+}
+
+button:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 217, 163, 0.3);
+}
+
+button:hover::before {
+    left: 0;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* ============================== MAIN CONTENT ============================== */
+main {
+    margin-top: 100px;
+    padding: 0 2rem 4rem;
+}
+
+/* ============================== CAROUSEL ============================== */
+.carousel-container {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    position: relative;
+}
+
+.slide {
+    position: relative;
+    overflow: visible;
+    border-radius: 24px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+}
+
+.item {
+    display: none;
+    width: 100%;
+    height: 600px;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.item.active {
+    display: block;
+    animation: fadeInScale 0.5s ease;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================== ZOOM CAROUSEL ============================== */
+.zoom-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(26,26,46,0.6) 100%);
+}
+
+.zoom-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.4s ease;
+    filter: brightness(0.95);
+}
+
+.zoom-img:hover {
+    transform: scale(1.05);
+    filter: brightness(1);
+}
+
+.caption {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    color: var(--text-light);
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-left: 4px solid var(--primary-color);
+    font-family: 'Georgia', serif;
+    text-transform: uppercase;
+}
+
+.description-button {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 0.875rem 1.75rem;
+    background: var(--gradient-1);
+    color: var(--text-light);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition-bounce);
+    box-shadow: var(--shadow-md);
+}
+
+.description-button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 32px rgba(108, 92, 231, 0.4);
+}
+
+.description-button:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* ============================== CONTROLS ============================== */
+.controls {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 1rem;
+    pointer-events: none;
+}
+
+button.prev, button.next {
+    pointer-events: all;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-light);
+    font-size: 1.5rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+}
+
+button.prev:hover, button.next:hover {
+    background: var(--gradient-2);
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================== THUMBNAILS ============================== */
+.thumbnails {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.thumbnails img {
+    width: 100px;
+    height: 75px;
+    object-fit: cover;
+    cursor: pointer;
+    opacity: 0.5;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+}
+
+.thumbnails img:hover {
+    opacity: 0.8;
+    transform: translateY(-4px);
+}
+
+.thumbnails img.selected {
+    opacity: 1;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 16px rgba(0, 217, 163, 0.4);
+    transform: scale(1.05);
+}
+
+/* ============================== DESCRIPTIONS ============================== */
+.description-section {
+    margin: 3rem auto;
+    padding: 3rem;
+    max-width: 1000px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-lg);
+}
+
+.description-section h2 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.description-section p {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+/* ============================== MAKING OF ============================== */
+.makingof-button {
+    margin-top: 1.5rem;
+    padding: 1rem 2rem;
+    background: var(--gradient-1);
+    color: var(--text-light);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition-bounce);
+    box-shadow: var(--shadow-md);
+}
+
+.makingof-button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 32px rgba(108, 92, 231, 0.4);
+}
+
+.makingof-section {
+    margin: 3rem auto;
+    padding: 3rem;
+    max-width: 1200px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-lg);
+}
+
+.makingof-section h3 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.makingof-carousel {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.makingof-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition-smooth);
+}
+
+.makingof-step:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(0, 217, 163, 0.3);
+    transform: translateY(-4px);
+}
+
+.makingof-images {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.makingof-images img {
+    max-width: 350px;
+    max-height: 260px;
+    border-radius: 12px;
+    cursor: zoom-in;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-md);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.makingof-images img:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.makingof-step p {
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    text-align: center;
+    max-width: 600px;
+}
+
+/* ============================== ZOOM OVERLAY ============================== */
+.zoom-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    cursor: zoom-out;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.zoom-content {
+    max-width: 95%;
+    max-height: 95%;
+    text-align: center;
+    animation: zoomIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.zoom-content img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================== RESPONSIVE 1920px+ ============================== */
+@media (min-width: 1920px) {
+    .carousel-container {
+        max-width: 1600px;
+    }
+    
+    .item {
+        height: 800px;
+    }
+    
+    .caption {
+        font-size: 2.5rem;
+        padding: 1.5rem 2rem;
+    }
+    
+    .description-section,
+    .makingof-section {
+        max-width: 1400px;
+        padding: 4rem;
+    }
+}
+
+/* ============================== RESPONSIVE 1024px ============================== */
+@media (max-width: 1024px) {
+    header {
+        padding: 1rem 1.5rem;
+    }
+    
+    .navbar {
+        gap: 0.75rem;
+    }
+    
+    button {
+        padding: 0.65rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    main {
+        margin-top: 90px;
+        padding: 0 1.5rem 3rem;
+    }
+    
+    .carousel-container {
+        margin-bottom: 3rem;
+    }
+    
+    .item {
+        height: 450px;
+    }
+    
+    .caption {
+        font-size: 1.5rem;
+        padding: 0.875rem 1.25rem;
+        top: 1.5rem;
+        left: 1.5rem;
+    }
+    
+    .description-button {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+        bottom: 1.5rem;
+        right: 1.5rem;
+    }
+    
+    button.prev, button.next {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+    
+    .thumbnails img {
+        width: 80px;
+        height: 60px;
+    }
+    
+    .description-section,
+    .makingof-section {
+        padding: 2rem;
+        margin: 2rem auto;
+    }
+    
+    .description-section h2,
+    .makingof-section h3 {
+        font-size: 1.8rem;
+    }
+    
+    .makingof-images img {
+        max-width: 280px;
+        max-height: 210px;
+    }
+}
+
+/* ============================== RESPONSIVE 768px ============================== */
+@media (max-width: 768px) {
+    header {
+        padding: 0.875rem 1rem;
+    }
+    
+    .navbar {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    
+    button {
+        padding: 0.6rem 1.25rem;
+        font-size: 0.85rem;
+    }
+    
+    main {
+        margin-top: 80px;
+        padding: 0 1rem 2rem;
+    }
+    
+    .slide {
+        padding: 1rem;
+    }
+    
+    .item {
+        height: 400px;
+    }
+    
+    .caption {
+        font-size: 1.25rem;
+        padding: 0.75rem 1rem;
+        top: 1rem;
+        left: 1rem;
+    }
+    
+    .description-button {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.85rem;
+        bottom: 1rem;
+        right: 1rem;
+    }
+    
+    button.prev, button.next {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .controls {
+        padding: 0 0.5rem;
+    }
+    
+    .thumbnails {
+        gap: 0.75rem;
+        overflow-x: auto;
+        padding: 0.5rem;
+        justify-content: flex-start;
+        scrollbar-width: thin;
+        scrollbar-color: var(--primary-color) rgba(255, 255, 255, 0.1);
+    }
+    
+    .thumbnails::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    .thumbnails::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+    }
+    
+    .thumbnails::-webkit-scrollbar-thumb {
+        background: var(--primary-color);
+        border-radius: 10px;
+    }
+    
+    .thumbnails img {
+        width: 70px;
+        height: 52px;
+        flex-shrink: 0;
+    }
+    
+    .description-section,
+    .makingof-section {
+        padding: 1.5rem;
+        margin: 1.5rem auto;
+        border-radius: 16px;
+    }
+    
+    .description-section h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+    }
+    
+    .description-section p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+    
+    .makingof-section h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .makingof-step {
+        padding: 1.5rem;
+    }
+    
+    .makingof-images {
+        gap: 0.75rem;
+    }
+    
+    .makingof-images img {
+        max-width: 100%;
+        max-height: 200px;
+    }
+    
+    .makingof-step p {
+        font-size: 0.95rem;
+        margin-top: 1rem;
+    }
+    
+    .zoom-content {
+        max-width: 98%;
+        max-height: 98%;
+    }
+}
+
+/* ============================== RESPONSIVE 480px ============================== */
+@media (max-width: 480px) {
+    header {
+        padding: 0.75rem;
+    }
+    
+    .navbar {
+        gap: 0.4rem;
+    }
+    
+    button {
+        padding: 0.5rem 0.875rem;
+        font-size: 0.8rem;
+        border-width: 1.5px;
+    }
+    
+    main {
+        margin-top: 75px;
+        padding: 0 0.75rem 1.5rem;
+    }
+    
+    .slide {
+        padding: 0.75rem;
+    }
+    
+    .item {
+        height: 350px;
+    }
+    
+    .caption {
+        font-size: 1rem;
+        padding: 0.5rem 0.875rem;
+        top: 0.75rem;
+        left: 0.75rem;
+        border-left-width: 3px;
+    }
+    
+    .description-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        bottom: 0.75rem;
+        right: 0.75rem;
+    }
+    
+    button.prev, button.next {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .thumbnails img {
+        width: 60px;
+        height: 45px;
+    }
+    
+    .description-section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .makingof-section h3 {
+        font-size: 1.35rem;
+    }
+}
